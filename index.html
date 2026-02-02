@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Untuk Kamu 💙</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#1e3c72,#2a5298);
+    color:white;
+    overflow:hidden;
+}
+
+/* LOVE PINK */
+.love-bg{
+    position:absolute;
+    font-size:20px;
+    color:#ff6fae;
+    animation:float 6s linear infinite;
+    opacity:0.6;
+}
+
+@keyframes float{
+    from{transform:translateY(100vh);}
+    to{transform:translateY(-10vh);}
+}
+
+.box{
+    background:rgba(255,255,255,0.15);
+    padding:30px;
+    width:340px;
+    text-align:center;
+    border-radius:20px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.3);
+    animation:fade 1s ease;
+    z-index:2;
+}
+
+.hidden{display:none;}
+
+button{
+    padding:12px 25px;
+    margin:10px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.next{
+    background:#4facfe;
+    color:#003366;
+}
+
+.no{
+    background:#1c2e4a;
+    color:white;
+}
+
+button:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 15px rgba(255,255,255,0.6);
+}
+
+.loading{
+    width:50px;
+    height:50px;
+    border:6px solid rgba(255,255,255,.3);
+    border-top:6px solid white;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+    margin:20px auto;
+}
+
+.heart{
+    font-size:45px;
+    color:#ff6fae;
+    animation:pulse 1s infinite;
+}
+
+@keyframes spin{100%{transform:rotate(360deg)}}
+@keyframes fade{from{opacity:0;transform:scale(.9)}to{opacity:1}}
+@keyframes pulse{50%{transform:scale(1.3)}}
+</style>
+</head>
+
+<body>
+
+<!-- LOVE BACKGROUND -->
+<script>
+for(let i=0;i<25;i++){
+    let love=document.createElement("div");
+    love.className="love-bg";
+    love.innerHTML="💗";
+    love.style.left=Math.random()*100+"%";
+    love.style.animationDelay=Math.random()*6+"s";
+    love.style.fontSize=(15+Math.random()*25)+"px";
+    document.body.appendChild(love);
+}
+</script>
+
+<!-- 1 -->
+<div class="box" id="s1">
+    <h1>Hai *****💙</h1>
+    <p>
+        Sebelum hari ini berakhir,<br>
+        aku ingin kamu tahu sesuatu…
+    </p>
+    <button class="next" onclick="next(1)">Lanjut</button>
+</div>
+
+<!-- 2 -->
+<div class="box hidden" id="s2">
+    <p>
+        Dari sekian banyak hal di dunia ini,<br>
+        kehadiran kamu adalah salah satu yang paling aku inginkan ✨
+    </p>
+    <button class="next" onclick="next(2)">Lanjut</button>
+</div>
+
+<!-- 3 -->
+<div class="box hidden" id="s3">
+    <p>
+        Caramu menjadi diri sendiri,<br>
+        adalah hal yang diam-diam aku kagumi 💫
+    </p>
+    <button class="next" onclick="next(3)">Lanjut</button>
+</div>
+
+<!-- LOADING -->
+<div class="box hidden" id="load">
+    <p>Sedang menyiapkan kata paling tulus…</p>
+    <div class="loading"></div>
+</div>
+
+<!-- 4 -->
+<div class="box hidden" id="s4">
+    <p>
+        Kamu mungkin nggak sadar,<br>
+        tapi kamu membawa hangat di setiap langkah kecilmu 💙
+    </p>
+    <button class="next" onclick="next(4)">Lanjut</button>
+</div>
+
+<!-- 5 -->
+<div class="box hidden" id="s5">
+    <p>
+        Jadi jujur ya…<br>
+        menurut kamu, kamu orang yang spesial?
+    </p>
+    <button class="next" onclick="next(5)">Iya</button>
+    <button class="no" onclick="jawabTidak()">Tidak</button>
+</div>
+
+<!-- 6 -->
+<div class="box hidden" id="s6">
+    <div class="heart">💗</div>
+    <h1>Selamat Ulang Tahun 🎉</h1>
+    <p>
+        Semoga senyummu selalu punya alasan,<br>
+        langkahmu selalu ditemani hal baik,<br>
+        dan hatimu selalu merasa cukup 💖
+    </p>
+</div>
+
+<script>
+function next(n){
+    document.getElementById("s"+n).classList.add("hidden");
+
+    if(n===3){
+        document.getElementById("load").classList.remove("hidden");
+        setTimeout(()=>{
+            document.getElementById("load").classList.add("hidden");
+            document.getElementById("s4").classList.remove("hidden");
+        },2000);
+    }else{
+        document.getElementById("s"+(n+1)).classList.remove("hidden");
+    }
+}
+
+function jawabTidak(){
+    alert("kamu tetep spesial kok buat aku 💗");
+}
+</script>
+
+</body>
+</html>
